@@ -280,6 +280,7 @@
       const st = c.el.querySelector('.stage'), bossEl = c.el.querySelector('.boss'), hpEl = c.el.querySelector('.hpbar div');
       c.refreshHud = () => draw();
       const draw = () => {
+        if (!c.el.querySelector('.lives')) return; // Kampf schon vorbei: nichts mehr zu zeichnen
         hpEl.style.width = (hp / HP) * 100 + '%'; hpEl.classList.toggle('low', hp <= HP / 3);
         c.el.querySelector('.lives').innerHTML = '❤️'.repeat(lives) + '🖤'.repeat(LIVES - lives);
         c.el.querySelector('.combo').textContent = combo >= 2 ? `🔥 Combo x${combo}` : '';
